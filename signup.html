@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up | ASIKASO PH</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="ASIKASO PH logo" width="48" height="48">
+        <span>ASIKASO PH</span>
+      </a>
+    </div>
+    <nav aria-label="Main menu">
+      <div class="container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="requirements.html">Requirements</a></li>
+        <li><a href="hiring.html">Hiring</a></li>
+        <li><a href="offices.html">Where to go</a></li>
+        <li><a href="free-docs.html">Free documents</a></li>
+        <li><a href="checklist.html">My Checklist</a></li>
+        <li id="nav-login"><a href="login.html">Login</a></li>
+        <li id="nav-logout" hidden><button type="button" id="logout-btn">Logout</button></li>
+      </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+<h1>Create an account</h1>
+<p class="intro">It is free. You only need an email and a password to save your My Checklist.</p>
+<form id="signup-form">
+  <label for="email">Email</label>
+  <input type="email" id="email" required autocomplete="email">
+  <label for="password">Password (at least 6 characters)</label>
+  <input type="password" id="password" required minlength="6" autocomplete="new-password">
+  <label for="confirm">Repeat the password</label>
+  <input type="password" id="confirm" required minlength="6" autocomplete="new-password">
+  <p class="show-password">
+    <input type="checkbox" id="show-password">
+    <label for="show-password">Show password</label>
+  </p>
+  <button type="submit" class="button">Sign up</button>
+</form>
+<p id="message" role="alert"></p>
+<p><span>Already have an account? </span><a href="login.html">Login</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>ASIKASO PH is a final academic project developed for ITE 105 - Web Application and Design under Mr. Jofrancis Gregorio. Created by BSIS 2 - 01 GROUP 5 students of Dr. Filemon C. Aguilar Memorial College of Las Piñas.</p>
+      <a href="references.html">References</a>
+      <p>© 2026 ASIKASO PH. A Web Design project.</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js?v=3"></script>
+
+</body>
+</html>

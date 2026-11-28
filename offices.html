@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where to go | ASIKASO PH</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="ASIKASO PH logo" width="48" height="48">
+        <span>ASIKASO PH</span>
+      </a>
+    </div>
+    <nav aria-label="Main menu">
+      <div class="container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="requirements.html">Requirements</a></li>
+        <li><a href="hiring.html">Hiring</a></li>
+        <li><a href="offices.html" class="current" aria-current="page">Where to go</a></li>
+        <li><a href="free-docs.html">Free documents</a></li>
+        <li><a href="checklist.html">My Checklist</a></li>
+        <li id="nav-login"><a href="login.html">Login</a></li>
+        <li id="nav-logout" hidden><button type="button" id="logout-btn">Logout</button></li>
+      </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+<h1>Where to go</h1>
+<p class="intro">Choose the office and type your barangay or city. Google Maps will open in a new tab.</p>
+<form onsubmit="return false">
+  <label for="office">Office</label>
+  <select id="office">
+    <option value="SSS branch">SSS branch</option>
+    <option value="PhilHealth Local Health Insurance Office">PhilHealth office</option>
+    <option value="Pag-IBIG Fund branch">Pag-IBIG branch</option>
+    <option value="NBI clearance center">NBI clearance center</option>
+    <option value="BIR Revenue District Office">BIR office</option>
+    <option value="city hall business permit and licensing office">City hall (occupational permit)</option>
+    <option value="barangay hall">Barangay hall</option>
+    <option value="Public Employment Service Office PESO">PESO (job fairs and employment help)</option>
+    <option value="police station">Police station</option>
+    <option value="PSA Serbilis Center">PSA Serbilis Center</option>
+  </select>
+  <label for="place">Barangay, town or city (example: Talon 3, Las Piñas)</label>
+  <input type="text" id="place">
+  <button type="button" id="open-map" class="button">Open in Google Maps</button>
+</form>
+<p class="note">Check the office hours before you go. Many branches offer online appointments.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>ASIKASO PH is a final academic project developed for ITE 105 - Web Application and Design under Mr. Jofrancis Gregorio. Created by BSIS 2 - 01 GROUP 5 students of Dr. Filemon C. Aguilar Memorial College of Las Piñas.</p>
+      <a href="references.html">References</a>
+      <p>© 2026 ASIKASO PH. A Web Design project.</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js?v=3"></script>
+  <script src="js/offices.js?v=3"></script>
+</body>
+</html>
