@@ -1,4 +1,10 @@
-
+/* =====================================================
+   style.css - ONE stylesheet used by ALL pages.
+   Using the same file everywhere keeps the design consistent.
+   Colors used:  blue #0f4fb0 (from our logo), white, light gray, dark text
+   ===================================================== */ 
+   
+/* ---------- 1. Basic page settings ---------- */
 body {
   font-family: "Segoe UI", Arial, sans-serif;  /* simple fonts already on every computer */
   font-size: 18px;
