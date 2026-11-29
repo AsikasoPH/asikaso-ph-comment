@@ -1,44 +1,66 @@
 <!DOCTYPE html>
+<!-- Ang lang="en" ay nagsasabi sa browser at sa screen reader na English ang wika ng page (accessibility). -->
 <html lang="en">
 <head>
+  <!-- charset UTF-8 = para tama ang pagpapakita ng mga letra at simbolo, gaya ng ñ sa 'Las Piñas' at ng ©. -->
   <meta charset="UTF-8">
+  <!-- viewport = para tama ang laki ng page sa phone (responsive). Kung wala ito, lalabas na maliit ang page sa cellphone. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- title = lumalabas sa tab ng browser. Magkaiba ang title sa bawat page para madaling makilala. -->
   <title>References | ASIKASO PH</title>
+  <!-- Ito ang maliit na icon (favicon) sa tab ng browser. Logo namin ang ginamit. -->
   <link rel="icon" href="images/logo.png">
+  <!-- Dito kinokonekta ang style.css. ISANG CSS file lang para pare-pareho ang itsura ng lahat ng page (Consistency). -->
+  <!-- Ang ?v=3 ay pang-cache lang: kapag may binago sa CSS, palitan ang numero (v=4) para ma-download ng browser ang bago. -->
   <link rel="stylesheet" href="css/style.css?v=3">
 </head>
+<!-- BODY = lahat ng makikita ng user sa page ay nasa loob nito. -->
 <body>
 
+  <!-- HEADER = ang itaas na bahagi ng page: logo at menu. Pareho ito sa lahat ng page. -->
   <header>
+    <!-- class="container" = nasa gitna ang laman at hindi sobrang luwang. header-inner = para magkatabi ang logo at pangalan. -->
     <div class="container header-inner">
+      <!-- Ang logo at pangalan ay link papunta sa Home (index.html). Karaniwan ito sa mga website. -->
       <a href="index.html" class="brand">
+        <!-- src = saan makikita ang larawan. alt = text na binabasa ng screen reader kapag hindi makita ang larawan. width/height = laki ng logo (48px). -->
         <img src="images/logo.png" alt="ASIKASO PH logo" width="48" height="48">
         <span>ASIKASO PH</span>
       </a>
     </div>
+    <!-- NAV = ang menu para pumunta sa ibang pages. aria-label = pangalan ng menu para sa screen reader. -->
     <nav aria-label="Main menu">
       <div class="container">
+      <!-- Listahan (ul) ang menu. Bawat li ay isang menu item. Ginawang pahalang ang itsura nito sa CSS (display: flex). -->
       <ul>
+        <!-- Bawat link ay may href = address ng page na pupuntahan. Wala tayong 'blind link' (link na walang pupuntahan). -->
         <li><a href="index.html">Home</a></li>
         <li><a href="requirements.html">Requirements</a></li>
         <li><a href="hiring.html">Hiring</a></li>
         <li><a href="offices.html">Where to go</a></li>
         <li><a href="free-docs.html">Free documents</a></li>
         <li><a href="checklist.html">My Checklist</a></li>
+        <!-- id="nav-login" = Login link. Itinatago ito ng auth.js kapag naka-login na ang user. -->
         <li id="nav-login"><a href="login.html">Login</a></li>
+        <!-- id="nav-logout" = Logout button. May 'hidden' kaya nakatago ito, at ipinapakita lang ng auth.js kapag naka-login ang user. type="button" = hindi nagsa-submit ng form; id="logout-btn" = ginagamit ng auth.js para malaman kapag na-click. -->
         <li id="nav-logout" hidden><button type="button" id="logout-btn">Logout</button></li>
       </ul>
       </div>
     </nav>
   </header>
 
+  <!-- MAIN = ang pangunahing laman ng page. Ito ang nagbabago sa bawat page, habang pareho ang header at footer. -->
   <main>
+    <!-- Container ulit para nasa gitna rin ang laman ng page. -->
     <div class="container">
+<!-- Pamagat ng Resource Documentation (nakaayos ayon sa alphabet, ayon sa rubric). -->
 <h1>References</h1>
 <p class="intro">All text, images and services used on this website are listed alphabetically. Last accessed: November 2026.</p>
 <!-- TODO for the team: edit the logo credit if the logo was made another way. Add the exact link of RA 11261 if you have it. -->
+<!-- Listahan ng mga pinagkunan. Bawat li ay may citation text at link. -->
 <ul>
   <li><span>Asikaso PH Team. (2026). ASIKASO PH logo [Original artwork by the project team].</span></li>
+  <!-- Ang link ay bubukas sa bagong tab (target="_blank") at may rel="noopener" para ligtas. -->
   <li><span>Bureau of Internal Revenue. (n.d.). BIR Form 1902 and TIN registration information.</span> <a href="https://www.bir.gov.ph" target="_blank" rel="noopener">https://www.bir.gov.ph</a></li>
   <li><span>Google. (n.d.). Google Maps.</span> <a href="https://www.google.com/maps" target="_blank" rel="noopener">https://www.google.com/maps</a></li>
   <li><span>Home Development Mutual Fund (Pag-IBIG Fund). (n.d.). Virtual Pag-IBIG.</span> <a href="https://www.pagibigfundservices.com/virtualpagibig" target="_blank" rel="noopener">https://www.pagibigfundservices.com/virtualpagibig</a></li>
@@ -49,16 +71,21 @@
   <li><span>Republic of the Philippines. (2019). Republic Act No. 11261, First Time Jobseekers Assistance Act.</span></li>
   <li><span>Social Security System. (n.d.). SS number online registration.</span> <a href="https://www.sss.gov.ph" target="_blank" rel="noopener">https://www.sss.gov.ph</a></li>
 </ul>
+  <!-- PAALALA: Sa page na ito, ang <div class="container"> sa itaas ay walang katapat na </div> bago mag-</main>. Gumagana pa rin ang page, pero mas malinis kung dagdagan ng </div> (hindi ko ginalaw dahil bawal baguhin ang code). -->
   </main>
 
+  <!-- FOOTER = ang ibabang bahagi ng page: credits, link papuntang References, at copyright. -->
   <footer>
     <div class="container">
       <p>ASIKASO PH is a final academic project developed for ITE 105 - Web Application and Design under Mr. Jofrancis Gregorio. Created by BSIS 2 - 01 GROUP 5 students of Dr. Filemon C. Aguilar Memorial College of Las Piñas.</p>
+      <!-- Link papunta sa References page (listahan ng pinagkunan ng impormasyon, alphabetical). -->
       <a href="references.html">References</a>
       <p>© 2026 ASIKASO PH. A Web Design project.</p>
     </div>
   </footer>
 
+  <!-- Ang auth.js ay kasama sa LAHAT ng page para malaman ng menu kung naka-login ang user (Login o Logout ang ipapakita). -->
+  <!-- Nasa dulo ng body ang script para nakalabas na ang buong HTML bago tumakbo ang JavaScript. -->
   <script src="js/auth.js?v=3"></script>
 
 </body>

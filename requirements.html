@@ -1,42 +1,65 @@
 <!DOCTYPE html>
+<!-- Ang lang="en" ay nagsasabi sa browser at sa screen reader na English ang wika ng page (accessibility). -->
 <html lang="en">
 <head>
+  <!-- charset UTF-8 = para tama ang pagpapakita ng mga letra at simbolo, gaya ng ñ sa 'Las Piñas' at ng ©. -->
   <meta charset="UTF-8">
+  <!-- viewport = para tama ang laki ng page sa phone (responsive). Kung wala ito, lalabas na maliit ang page sa cellphone. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- title = lumalabas sa tab ng browser. Magkaiba ang title sa bawat page para madaling makilala. -->
   <title>Requirements | ASIKASO PH</title>
+  <!-- Ito ang maliit na icon (favicon) sa tab ng browser. Logo namin ang ginamit. -->
   <link rel="icon" href="images/logo.png">
+  <!-- Dito kinokonekta ang style.css. ISANG CSS file lang para pare-pareho ang itsura ng lahat ng page (Consistency). -->
+  <!-- Ang ?v=3 ay pang-cache lang: kapag may binago sa CSS, palitan ang numero (v=4) para ma-download ng browser ang bago. -->
   <link rel="stylesheet" href="css/style.css?v=3">
 </head>
+<!-- BODY = lahat ng makikita ng user sa page ay nasa loob nito. -->
 <body>
 
+  <!-- HEADER = ang itaas na bahagi ng page: logo at menu. Pareho ito sa lahat ng page. -->
   <header>
+    <!-- class="container" = nasa gitna ang laman at hindi sobrang luwang. header-inner = para magkatabi ang logo at pangalan. -->
     <div class="container header-inner">
+      <!-- Ang logo at pangalan ay link papunta sa Home (index.html). Karaniwan ito sa mga website. -->
       <a href="index.html" class="brand">
+        <!-- src = saan makikita ang larawan. alt = text na binabasa ng screen reader kapag hindi makita ang larawan. width/height = laki ng logo (48px). -->
         <img src="images/logo.png" alt="ASIKASO PH logo" width="48" height="48">
         <span>ASIKASO PH</span>
       </a>
     </div>
+    <!-- NAV = ang menu para pumunta sa ibang pages. aria-label = pangalan ng menu para sa screen reader. -->
     <nav aria-label="Main menu">
       <div class="container">
+      <!-- Listahan (ul) ang menu. Bawat li ay isang menu item. Ginawang pahalang ang itsura nito sa CSS (display: flex). -->
       <ul>
+        <!-- Bawat link ay may href = address ng page na pupuntahan. Wala tayong 'blind link' (link na walang pupuntahan). -->
         <li><a href="index.html">Home</a></li>
+        <!-- class="current" + aria-current="page" = minamarkahan ang menu item ng page na kinaroroonan ng user (dark blue at bold). Magkakaiba ito sa bawat page. -->
         <li><a href="requirements.html" class="current" aria-current="page">Requirements</a></li>
         <li><a href="hiring.html">Hiring</a></li>
         <li><a href="offices.html">Where to go</a></li>
         <li><a href="free-docs.html">Free documents</a></li>
         <li><a href="checklist.html">My Checklist</a></li>
+        <!-- id="nav-login" = Login link. Itinatago ito ng auth.js kapag naka-login na ang user. -->
         <li id="nav-login"><a href="login.html">Login</a></li>
+        <!-- id="nav-logout" = Logout button. May 'hidden' kaya nakatago ito, at ipinapakita lang ng auth.js kapag naka-login ang user. type="button" = hindi nagsa-submit ng form; id="logout-btn" = ginagamit ng auth.js para malaman kapag na-click. -->
         <li id="nav-logout" hidden><button type="button" id="logout-btn">Logout</button></li>
       </ul>
       </div>
     </nav>
   </header>
 
+  <!-- MAIN = ang pangunahing laman ng page. Ito ang nagbabago sa bawat page, habang pareho ang header at footer. -->
   <main>
+    <!-- Container ulit para nasa gitna rin ang laman ng page. -->
     <div class="container">
+<!-- Pamagat ng page. Ang mga requirement ay nakaayos ayon sa pinakamainam na pagkakasunod-sunod ng pagkuha. -->
 <h1>Requirements</h1>
 <p class="intro">The first eight are in the best order to get them. The PSA birth certificate comes first because many agencies ask for it. The last three are only if needed.</p>
+<!-- Ito ay table of contents. Ang mga link na may # (hal. #birth) ay tumatalon sa bahagi ng page na may parehong id. -->
 <h2>Jump to:</h2>
+<!-- Listahan ng jump links. Pagpindot sa isa, mag-i-scroll ang page papunta sa article na may id na iyon. -->
 <ul>
   <li><a href="#birth">PSA Birth Certificate</a></li>
   <li><a href="#tin">TIN</a></li>
@@ -50,10 +73,14 @@
   <li><a href="#police">Police Clearance</a></li>
   <li><a href="#marriage">PSA Marriage Certificate</a></li>
 </ul>
+<!-- article = isang buong bahagi ng nilalaman na kayang tumayo mag-isa. id="birth" ang target ng #birth link (galing din sa checklist.html). -->
+<!-- Ganito ang format ng lahat ng requirement: Pamagat > Paliwanag > How to get it (ol) > Bring > Cost > Links. -->
 <article class="card" id="birth">
   <h2>PSA Birth Certificate</h2>
   <p>The most commonly requested document. Some companies ask for the original, not a photocopy. Get a few copies so you always have one ready.</p>
+  <!-- H3 = mas maliit na heading sa loob ng article. -->
   <h3>How to get it</h3>
+  <!-- Numbered steps para madaling sundan. -->
   <ol>
     <li>Go to PSAHelpline.ph and click Order Now.</li>
     <li>Choose the type of PSA certificate.</li>
@@ -61,11 +88,16 @@
     <li>Pay online (credit card, GCash or Maya) or at a partner bank or payment hub.</li>
     <li>Wait for delivery to your address.</li>
   </ol>
+  <!-- Ano ang dadalhin ng user. -->
   <p>Bring: Details from the birth record and your delivery address.</p>
+  <!-- Magkano ang bayad, at kung libre sa ilalim ng RA 11261. -->
   <p>Cost: Php 365 including processing and delivery, according to the guide this page is based on. Check the current price on the site.</p>
+  <!-- target="_blank" = bubukas sa bagong tab. rel="noopener" = para mas ligtas ang bagong tab (hindi nito makokontrol ang page natin). -->
+  <!-- Ang unang link ay opisyal na website. Ang pangalawa ('Find an office') ay Google Maps search para sa pinakamalapit na opisina. -->
   <p><a href="https://www.psahelpline.ph" target="_blank" rel="noopener">Official website (PSAHelpline.ph)</a> | <a href="https://www.google.com/maps/search/?api=1&amp;query=PSA+Serbilis+Center" target="_blank" rel="noopener">Find an office</a></p>
 </article>
 
+<!-- TIN: para sa tamang pagbabayad ng buwis. -->
 <article class="card" id="tin">
   <h2>TIN (Tax Identification Number)</h2>
   <p>Needed so your income tax is properly remitted to the BIR.</p>
@@ -81,6 +113,7 @@
   <p><a href="https://www.bir.gov.ph" target="_blank" rel="noopener">Official website (BIR)</a> | <a href="https://www.google.com/maps/search/?api=1&amp;query=BIR+Revenue+District+Office" target="_blank" rel="noopener">Find an office</a></p>
 </article>
 
+<!-- SSS: para sa benepisyo gaya ng sickness, maternity at pension. -->
 <article class="card" id="sss">
   <h2>SSS Number</h2>
   <p>You will be asked for it once hired, even for online and blue-collar jobs. You get sickness, maternity (for female members) and pension benefits.</p>
@@ -96,6 +129,7 @@
   <p><a href="https://www.sss.gov.ph" target="_blank" rel="noopener">Official website (SSS)</a> | <a href="https://www.google.com/maps/search/?api=1&amp;query=SSS+branch" target="_blank" rel="noopener">Find an office</a></p>
 </article>
 
+<!-- PhilHealth: health insurance ng bansa. -->
 <article class="card" id="philhealth">
   <h2>PhilHealth Number</h2>
   <p>The Philippines&#x27; universal health insurance. A basic requirement for hiring, locally or abroad.</p>
@@ -110,6 +144,7 @@
   <p><a href="https://www.philhealth.gov.ph" target="_blank" rel="noopener">Official website (PhilHealth)</a> | <a href="https://www.google.com/maps/search/?api=1&amp;query=PhilHealth+Local+Health+Insurance+Office" target="_blank" rel="noopener">Find an office</a></p>
 </article>
 
+<!-- Pag-IBIG: pambayad sa pabahay at savings. -->
 <article class="card" id="pagibig">
   <h2>Pag-IBIG MID</h2>
   <p>Membership in the Home Development Mutual Fund. A basic requirement for hiring, except possibly for students&#x27; part-time jobs. It is your path to owning a home someday.</p>
@@ -123,6 +158,7 @@
   <p><a href="https://www.pagibigfundservices.com/virtualpagibig" target="_blank" rel="noopener">Official website (Virtual Pag-IBIG)</a> | <a href="https://www.google.com/maps/search/?api=1&amp;query=Pag-IBIG+Fund+branch" target="_blank" rel="noopener">Find an office</a></p>
 </article>
 
+<!-- NBI Clearance: patunay na walang criminal record. -->
 <article class="card" id="nbi">
   <h2>NBI Clearance</h2>
   <p>Proof that you have no criminal record. Most employers ask for it. If your name has no &quot;hit&quot;, it is usually released in a few days to a week.</p>
@@ -139,6 +175,7 @@
   <p><a href="https://clearance.nbi.gov.ph" target="_blank" rel="noopener">Official website (NBI Clearance)</a> | <a href="https://www.google.com/maps/search/?api=1&amp;query=NBI+clearance+center" target="_blank" rel="noopener">Find an office</a></p>
 </article>
 
+<!-- Transcript of Records: galing sa school. Walang 'Find an office' dahil sa school mismo ito kukunin. -->
 <article class="card" id="tor">
   <h2>Official Transcript of Records</h2>
   <p>Employers will ask for your school credentials, whether full-time, part-time, office or work from home.</p>
@@ -152,6 +189,7 @@
   <p>Cost: Depends on the school&#x27;s rates. Free at state colleges and universities for those qualified under RA 11261.</p>
 </article>
 
+<!-- Occupational Permit: depende sa LGU. Google Maps link lang ang meron dahil iba-iba ang website ng bawat LGU. -->
 <article class="card" id="permit">
   <h2>Occupational Permit</h2>
   <p>Required for all types of workers and now one of the requirements when applying.</p>
@@ -165,7 +203,9 @@
   <p>Cost: Depends on the LGU.</p>
   <p><a href="https://www.google.com/maps/search/?api=1&amp;query=city+hall+business+permit+and+licensing+office" target="_blank" rel="noopener">Find an office</a></p>
 </article>
+<!-- Ang mga susunod ay kailangan lang sa ilang sitwasyon (optional). -->
 <h2>If needed</h2>
+<!-- Barangay Certification: kailangan para magamit ang RA 11261 (libreng documents). -->
 <article class="card" id="barangay">
   <h2>Barangay Certification</h2>
   <p>Needed to use RA 11261 and get free government documents. It usually has a validity period and can be used once, so confirm with your barangay.</p>
@@ -181,6 +221,7 @@
   <p><a href="https://www.google.com/maps/search/?api=1&amp;query=barangay+hall" target="_blank" rel="noopener">Find an office</a></p>
 </article>
 
+<!-- Police Clearance: minsan hinihingi bukod sa NBI. -->
 <article class="card" id="police">
   <h2>Police Clearance</h2>
   <p>Some employers ask for it in addition to NBI. It is among the free documents under RA 11261.</p>
@@ -194,6 +235,7 @@
   <p><a href="https://pnpclearance.ph" target="_blank" rel="noopener">Official website (PNP clearance)</a> | <a href="https://www.google.com/maps/search/?api=1&amp;query=police+station" target="_blank" rel="noopener">Find an office</a></p>
 </article>
 
+<!-- PSA Marriage Certificate: para lang sa mga kasal na. -->
 <article class="card" id="marriage">
   <h2>PSA Marriage Certificate</h2>
   <p>Only if you are married. Used to identify beneficiaries for SSS, Pag-IBIG and PhilHealth. Get a few copies, like the birth certificate.</p>
@@ -211,14 +253,18 @@
     </div>
   </main>
 
+  <!-- FOOTER = ang ibabang bahagi ng page: credits, link papuntang References, at copyright. -->
   <footer>
     <div class="container">
       <p>ASIKASO PH is a final academic project developed for ITE 105 - Web Application and Design under Mr. Jofrancis Gregorio. Created by BSIS 2 - 01 GROUP 5 students of Dr. Filemon C. Aguilar Memorial College of Las Piñas.</p>
+      <!-- Link papunta sa References page (listahan ng pinagkunan ng impormasyon, alphabetical). -->
       <a href="references.html">References</a>
       <p>© 2026 ASIKASO PH. A Web Design project.</p>
     </div>
   </footer>
 
+  <!-- Ang auth.js ay kasama sa LAHAT ng page para malaman ng menu kung naka-login ang user (Login o Logout ang ipapakita). -->
+  <!-- Nasa dulo ng body ang script para nakalabas na ang buong HTML bago tumakbo ang JavaScript. -->
   <script src="js/auth.js?v=3"></script>
 
 </body>

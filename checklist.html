@@ -1,52 +1,82 @@
 <!DOCTYPE html>
+<!-- Ang lang="en" ay nagsasabi sa browser at sa screen reader na English ang wika ng page (accessibility). -->
 <html lang="en">
 <head>
+  <!-- charset UTF-8 = para tama ang pagpapakita ng mga letra at simbolo, gaya ng ñ sa 'Las Piñas' at ng ©. -->
   <meta charset="UTF-8">
+  <!-- viewport = para tama ang laki ng page sa phone (responsive). Kung wala ito, lalabas na maliit ang page sa cellphone. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- title = lumalabas sa tab ng browser. Magkaiba ang title sa bawat page para madaling makilala. -->
   <title>My Checklist | ASIKASO PH</title>
+  <!-- Ito ang maliit na icon (favicon) sa tab ng browser. Logo namin ang ginamit. -->
   <link rel="icon" href="images/logo.png">
+  <!-- Dito kinokonekta ang style.css. ISANG CSS file lang para pare-pareho ang itsura ng lahat ng page (Consistency). -->
+  <!-- Ang ?v=3 ay pang-cache lang: kapag may binago sa CSS, palitan ang numero (v=4) para ma-download ng browser ang bago. -->
   <link rel="stylesheet" href="css/style.css?v=3">
 </head>
+<!-- BODY = lahat ng makikita ng user sa page ay nasa loob nito. -->
 <body>
 
+  <!-- HEADER = ang itaas na bahagi ng page: logo at menu. Pareho ito sa lahat ng page. -->
   <header>
+    <!-- class="container" = nasa gitna ang laman at hindi sobrang luwang. header-inner = para magkatabi ang logo at pangalan. -->
     <div class="container header-inner">
+      <!-- Ang logo at pangalan ay link papunta sa Home (index.html). Karaniwan ito sa mga website. -->
       <a href="index.html" class="brand">
+        <!-- src = saan makikita ang larawan. alt = text na binabasa ng screen reader kapag hindi makita ang larawan. width/height = laki ng logo (48px). -->
         <img src="images/logo.png" alt="ASIKASO PH logo" width="48" height="48">
         <span>ASIKASO PH</span>
       </a>
     </div>
+    <!-- NAV = ang menu para pumunta sa ibang pages. aria-label = pangalan ng menu para sa screen reader. -->
     <nav aria-label="Main menu">
       <div class="container">
+      <!-- Listahan (ul) ang menu. Bawat li ay isang menu item. Ginawang pahalang ang itsura nito sa CSS (display: flex). -->
       <ul>
+        <!-- Bawat link ay may href = address ng page na pupuntahan. Wala tayong 'blind link' (link na walang pupuntahan). -->
         <li><a href="index.html">Home</a></li>
         <li><a href="requirements.html">Requirements</a></li>
         <li><a href="hiring.html">Hiring</a></li>
         <li><a href="offices.html">Where to go</a></li>
         <li><a href="free-docs.html">Free documents</a></li>
+        <!-- class="current" + aria-current="page" = minamarkahan ang menu item ng page na kinaroroonan ng user (dark blue at bold). Magkakaiba ito sa bawat page. -->
         <li><a href="checklist.html" class="current" aria-current="page">My Checklist</a></li>
+        <!-- id="nav-login" = Login link. Itinatago ito ng auth.js kapag naka-login na ang user. -->
         <li id="nav-login"><a href="login.html">Login</a></li>
+        <!-- id="nav-logout" = Logout button. May 'hidden' kaya nakatago ito, at ipinapakita lang ng auth.js kapag naka-login ang user. type="button" = hindi nagsa-submit ng form; id="logout-btn" = ginagamit ng auth.js para malaman kapag na-click. -->
         <li id="nav-logout" hidden><button type="button" id="logout-btn">Logout</button></li>
       </ul>
       </div>
     </nav>
   </header>
 
+  <!-- MAIN = ang pangunahing laman ng page. Ito ang nagbabago sa bawat page, habang pareho ang header at footer. -->
   <main>
+    <!-- Container ulit para nasa gitna rin ang laman ng page. -->
     <div class="container">
+<!-- Pamagat ng page. Para lang ito sa naka-login na user. -->
 <h1>My Checklist</h1>
+<!-- Makikita ito kung HINDI pa naka-login. Itinatago ito ng checklist.js kapag naka-login na. -->
 <section id="need-login">
   <div class="card">
     <p>Log in to use the checklist. This is where we save the documents you already have.</p>
     <p><a class="button" href="login.html">Login</a> <a href="signup.html">Create an account</a></p>
   </div>
 </section>
+<!-- Ang mismong checklist. May 'hidden' kaya nakatago sa simula; ipinapakita ng checklist.js kapag may naka-login. -->
 <section id="checklist-area" hidden>
+  <!-- Ipinapakita kung sinong email ang naka-login. Ang strong id="user-email" ay pinupunan ng checklist.js. -->
   <p class="note"><span>Logged in as:</span> <strong id="user-email"></strong></p>
+  <!-- progress = bar na nagpapakita ng progreso. max="8" = 8 core requirements. value ay binabago ng JavaScript. -->
   <progress id="bar" max="8" value="0"></progress>
+  <!-- Dito lalabas ang 'x of 8 ready'. -->
   <p id="progress-text" role="status"></p>
+  <!-- Ang 8 pangunahing requirement. Ito lang ang binibilang sa progress bar. -->
   <h2>Core requirements</h2>
+  <!-- class="checklist" = walang bullet at may linya sa pagitan ng items (CSS). -->
   <ul class="checklist">
+    <!-- class="item" = lahat ng checkbox (ginagamit sa pag-save). class="core" = para sa 8 core (ginagamit sa pagbilang ng progress). -->
+    <!-- value="birth" = ito ang isinasave sa localStorage. Ang link na 'How to get it' ay pupunta sa tamang bahagi ng Requirements page. -->
     <li><input type="checkbox" class="item core" id="c-birth" value="birth"><label for="c-birth">PSA Birth Certificate</label> - <a href="requirements.html#birth">How to get it</a></li>
     <li><input type="checkbox" class="item core" id="c-tin" value="tin"><label for="c-tin">TIN</label> - <a href="requirements.html#tin">How to get it</a></li>
     <li><input type="checkbox" class="item core" id="c-sss" value="sss"><label for="c-sss">SSS Number</label> - <a href="requirements.html#sss">How to get it</a></li>
@@ -56,26 +86,34 @@
     <li><input type="checkbox" class="item core" id="c-tor" value="tor"><label for="c-tor">Official Transcript of Records</label> - <a href="requirements.html#tor">How to get it</a></li>
     <li><input type="checkbox" class="item core" id="c-permit" value="permit"><label for="c-permit">Occupational Permit</label> - <a href="requirements.html#permit">How to get it</a></li>
   </ul>
+  <!-- Optional items. Walang class="core" kaya hindi sila binibilang sa progress bar, pero sine-save pa rin. -->
   <h2>If needed</h2>
   <ul class="checklist">
+    <!-- Pansinin: class="item" lang, walang "core". -->
     <li><input type="checkbox" class="item" id="c-barangay" value="barangay"><label for="c-barangay">Barangay Certification</label> - <a href="requirements.html#barangay">How to get it</a></li>
     <li><input type="checkbox" class="item" id="c-police" value="police"><label for="c-police">Police Clearance</label> - <a href="requirements.html#police">How to get it</a></li>
     <li><input type="checkbox" class="item" id="c-marriage" value="marriage"><label for="c-marriage">PSA Marriage Certificate</label> - <a href="requirements.html#marriage">How to get it</a></li>
   </ul>
+  <!-- Paalala na naka-save ito sa browser, at may sariling checklist ang bawat account. -->
   <p class="note">Your ticks are saved in this browser for your account. Other accounts on this browser have their own checklist.</p>
 </section>
     </div>
   </main>
 
+  <!-- FOOTER = ang ibabang bahagi ng page: credits, link papuntang References, at copyright. -->
   <footer>
     <div class="container">
       <p>ASIKASO PH is a final academic project developed for ITE 105 - Web Application and Design under Mr. Jofrancis Gregorio. Created by BSIS 2 - 01 GROUP 5 students of Dr. Filemon C. Aguilar Memorial College of Las Piñas.</p>
+      <!-- Link papunta sa References page (listahan ng pinagkunan ng impormasyon, alphabetical). -->
       <a href="references.html">References</a>
       <p>© 2026 ASIKASO PH. A Web Design project.</p>
     </div>
   </footer>
   
+  <!-- Ang auth.js ay kasama sa LAHAT ng page para malaman ng menu kung naka-login ang user (Login o Logout ang ipapakita). -->
+  <!-- Nasa dulo ng body ang script para nakalabas na ang buong HTML bago tumakbo ang JavaScript. -->
   <script src="js/auth.js?v=3"></script>
+  <!-- Script lang ng page na ito (checklist.js). Dapat nasa ilalim ng auth.js dahil ginagamit nito ang getCurrentUser(). -->
   <script src="js/checklist.js?v=3"></script>
 </body>
 </html>

@@ -1,44 +1,69 @@
 <!DOCTYPE html>
+<!-- Ang lang="en" ay nagsasabi sa browser at sa screen reader na English ang wika ng page (accessibility). -->
 <html lang="en">
 <head>
+  <!-- charset UTF-8 = para tama ang pagpapakita ng mga letra at simbolo, gaya ng ñ sa 'Las Piñas' at ng ©. -->
   <meta charset="UTF-8">
+  <!-- viewport = para tama ang laki ng page sa phone (responsive). Kung wala ito, lalabas na maliit ang page sa cellphone. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- title = lumalabas sa tab ng browser. Magkaiba ang title sa bawat page para madaling makilala. -->
   <title>Where to go | ASIKASO PH</title>
+  <!-- Ito ang maliit na icon (favicon) sa tab ng browser. Logo namin ang ginamit. -->
   <link rel="icon" href="images/logo.png">
+  <!-- Dito kinokonekta ang style.css. ISANG CSS file lang para pare-pareho ang itsura ng lahat ng page (Consistency). -->
+  <!-- Ang ?v=3 ay pang-cache lang: kapag may binago sa CSS, palitan ang numero (v=4) para ma-download ng browser ang bago. -->
   <link rel="stylesheet" href="css/style.css?v=3">
 </head>
+<!-- BODY = lahat ng makikita ng user sa page ay nasa loob nito. -->
 <body>
 
+  <!-- HEADER = ang itaas na bahagi ng page: logo at menu. Pareho ito sa lahat ng page. -->
   <header>
+    <!-- class="container" = nasa gitna ang laman at hindi sobrang luwang. header-inner = para magkatabi ang logo at pangalan. -->
     <div class="container header-inner">
+      <!-- Ang logo at pangalan ay link papunta sa Home (index.html). Karaniwan ito sa mga website. -->
       <a href="index.html" class="brand">
+        <!-- src = saan makikita ang larawan. alt = text na binabasa ng screen reader kapag hindi makita ang larawan. width/height = laki ng logo (48px). -->
         <img src="images/logo.png" alt="ASIKASO PH logo" width="48" height="48">
         <span>ASIKASO PH</span>
       </a>
     </div>
+    <!-- NAV = ang menu para pumunta sa ibang pages. aria-label = pangalan ng menu para sa screen reader. -->
     <nav aria-label="Main menu">
       <div class="container">
+      <!-- Listahan (ul) ang menu. Bawat li ay isang menu item. Ginawang pahalang ang itsura nito sa CSS (display: flex). -->
       <ul>
+        <!-- Bawat link ay may href = address ng page na pupuntahan. Wala tayong 'blind link' (link na walang pupuntahan). -->
         <li><a href="index.html">Home</a></li>
         <li><a href="requirements.html">Requirements</a></li>
         <li><a href="hiring.html">Hiring</a></li>
+        <!-- class="current" + aria-current="page" = minamarkahan ang menu item ng page na kinaroroonan ng user (dark blue at bold). Magkakaiba ito sa bawat page. -->
         <li><a href="offices.html" class="current" aria-current="page">Where to go</a></li>
         <li><a href="free-docs.html">Free documents</a></li>
         <li><a href="checklist.html">My Checklist</a></li>
+        <!-- id="nav-login" = Login link. Itinatago ito ng auth.js kapag naka-login na ang user. -->
         <li id="nav-login"><a href="login.html">Login</a></li>
+        <!-- id="nav-logout" = Logout button. May 'hidden' kaya nakatago ito, at ipinapakita lang ng auth.js kapag naka-login ang user. type="button" = hindi nagsa-submit ng form; id="logout-btn" = ginagamit ng auth.js para malaman kapag na-click. -->
         <li id="nav-logout" hidden><button type="button" id="logout-btn">Logout</button></li>
       </ul>
       </div>
     </nav>
   </header>
 
+  <!-- MAIN = ang pangunahing laman ng page. Ito ang nagbabago sa bawat page, habang pareho ang header at footer. -->
   <main>
+    <!-- Container ulit para nasa gitna rin ang laman ng page. -->
     <div class="container">
+<!-- Pamagat ng page. Hindi kami nag-iimbak ng address ng opisina; gumagamit kami ng Google Maps para laging updated. -->
 <h1>Where to go</h1>
 <p class="intro">Choose the office and type your barangay or city. Google Maps will open in a new tab.</p>
+<!-- form = grupo ng mga input. onsubmit="return false" = pinipigilan ang pag-reload ng page kapag pinindot ang Enter. Ang button sa baba ang gumagawa ng trabaho. -->
 <form onsubmit="return false">
+  <!-- Label ng dropdown (nakakabit sa id="office"). -->
   <label for="office">Office</label>
+  <!-- select = dropdown. Ang napiling option ang babasahin ng offices.js. -->
   <select id="office">
+    <!-- option: ang value (hal. 'SSS branch') ang ginagamit sa Google Maps search. Ang text sa gitna ang nakikita ng user. -->
     <option value="SSS branch">SSS branch</option>
     <option value="PhilHealth Local Health Insurance Office">PhilHealth office</option>
     <option value="Pag-IBIG Fund branch">Pag-IBIG branch</option>
@@ -50,23 +75,32 @@
     <option value="police station">Police station</option>
     <option value="PSA Serbilis Center">PSA Serbilis Center</option>
   </select>
+  <!-- Label ng input para sa lugar (barangay o city). -->
   <label for="place">Barangay, town or city (example: Talon 3, Las Piñas)</label>
+  <!-- Text box kung saan tina-type ang lugar. id="place" ang ginagamit ng offices.js. -->
   <input type="text" id="place">
+  <!-- Button na magbubukas ng Google Maps. id="open-map" ang hinahanap ng offices.js para sa click event. -->
   <button type="button" id="open-map" class="button">Open in Google Maps</button>
 </form>
+<!-- class="note" = maliit na paalala (mas maliit at kulay-abo). -->
 <p class="note">Check the office hours before you go. Many branches offer online appointments.</p>
     </div>
   </main>
 
+  <!-- FOOTER = ang ibabang bahagi ng page: credits, link papuntang References, at copyright. -->
   <footer>
     <div class="container">
       <p>ASIKASO PH is a final academic project developed for ITE 105 - Web Application and Design under Mr. Jofrancis Gregorio. Created by BSIS 2 - 01 GROUP 5 students of Dr. Filemon C. Aguilar Memorial College of Las Piñas.</p>
+      <!-- Link papunta sa References page (listahan ng pinagkunan ng impormasyon, alphabetical). -->
       <a href="references.html">References</a>
       <p>© 2026 ASIKASO PH. A Web Design project.</p>
     </div>
   </footer>
 
+  <!-- Ang auth.js ay kasama sa LAHAT ng page para malaman ng menu kung naka-login ang user (Login o Logout ang ipapakita). -->
+  <!-- Nasa dulo ng body ang script para nakalabas na ang buong HTML bago tumakbo ang JavaScript. -->
   <script src="js/auth.js?v=3"></script>
+  <!-- Script lang ng page na ito (offices.js). -->
   <script src="js/offices.js?v=3"></script>
 </body>
 </html>

@@ -5,102 +5,142 @@
    ===================================================== */ 
    
 /* ---------- 1. Basic page settings ---------- */
+/* BODY = ang buong page. Dito itinatakda ang font, laki ng letra, kulay ng text at background ng lahat ng page. */
 body {
+  /* Ang unang font na mahahanap ng computer ang gagamitin. Kapag wala ang Segoe UI, Arial; kung wala rin, kahit anong sans-serif. */
   font-family: "Segoe UI", Arial, sans-serif;  /* simple fonts already on every computer */
+  /* Laki ng letra. Medyo malaki para madaling basahin. */
   font-size: 18px;
+  /* Taas ng bawat linya = 1.6 beses ng laki ng letra, kaya hindi siksikan ang text. */
   line-height: 1.6;          /* space between lines so text is easy to read */
+  /* Kulay ng text (dark gray). #1d2733 ay hex code ng kulay. */
   color: #1d2733;            /* dark gray text */
+  /* Puti ang background ng page. */
   background-color: #ffffff;
+  /* margin = espasyo sa LABAS ng elemento. 0 = tinanggal ang default na puting gilid. */
   margin: 0;                 /* remove the default white border around the page */
+  /* Ang mahahabang URL ay mapuputol at bababa sa susunod na linya, kaya hindi lalabas sa screen ng phone. */
   overflow-wrap: break-word; /* long web addresses wrap to the next line instead of going off the screen */
 }
 
 /* .container keeps the content in the middle, not too wide */
+/* .container = class selector (may tuldok). Lahat ng elemento na may class="container" ay nasa gitna at may limitadong lapad. */
 .container {
+  /* Hanggang 900px lang ang lapad, kaya hindi masyadong mahaba ang linya sa malaking monitor. */
   max-width: 900px;
+  /* auto sa kaliwa at kanan = nasa gitna ng page ang container. */
   margin: 0 auto;            /* auto left and right = centered */
+  /* padding = espasyo sa LOOB ng elemento. 0 sa taas/baba, 20px sa kaliwa/kanan. */
   padding: 0 20px;
 }
 
 /* ---------- 2. Headings ---------- */
+/* Ang kuwit ay nangangahulugang pareho ang style ng h1, h2 at h3: dark blue at maayos na linya. */
 h1, h2, h3 {
   color: #0f3a78;            /* dark blue */
   line-height: 1.25;
 }
+/* rem = relatibo sa laki ng letra ng page. 2rem = dalawang beses. Ang h1 ang pinakamalaki, kasunod ang h2 at h3. */
 h1 { font-size: 2rem; }
 h2 { font-size: 1.5rem; }
 h3 { font-size: 1.15rem; }
 
 /* ---------- 3. Links (normal, visited, hover, active) ---------- */
+/* Link colors (hinihingi ng rubric): normal = blue; visited = purple (napuntahan na); hover = dark blue kapag nasa ibabaw ang mouse; active = pula habang pinipindot. */
 a         { color: #0f4fb0; }                         /* normal link */
 a:visited { color: #5a3d9a; }                         /* link already clicked */
 a:hover   { color: #0a3a85; text-decoration: none; }  /* mouse over */
 a:active  { color: #c8102e; }                         /* while being clicked */
 
 /* Show a yellow outline when using the keyboard (Tab key) - good for accessibility */
+/* Dilaw na outline kapag gumagamit ng Tab key. Tumutulong sa mga hindi gumagamit ng mouse (accessibility). */
 a:focus, button:focus, input:focus, select:focus {
   outline: 3px solid #f2b705;
   outline-offset: 2px;
 }
 
 /* ---------- 4. Header (logo) ---------- */
+/* Header: may manipis na linya sa ibaba. */
 header {
   border-bottom: 1px solid #d9e1ec;
 }
+/* Flexbox para magkatabi sa isang hanay ang mga laman (logo at pangalan). */
 .header-inner {
+  /* display: flex = pahalang ang pagkakaayos ng mga anak na elemento. */
   display: flex;
+  /* Pantay ang taas ng gitna ng mga magkakatabing elemento (patayong alignment). */
   align-items: center;
   padding: 12px 20px;
 }
+/* .brand = logo + pangalan. Walang underline at bold. */
 .brand {
   display: flex;
   align-items: center;
+  /* gap = espasyo sa pagitan ng logo at pangalan. */
   gap: 12px;
   text-decoration: none;
   font-weight: bold;
   font-size: 1.3rem;
 }
+/* Parehong kulay kahit napuntahan na ang link, para hindi magbago ang kulay ng pangalan namin. */
 .brand, .brand:visited { color: #0f3a78; }
 
 /* ---------- 5. Navigation menu ---------- */
+/* Nav = ang asul na bar ng menu. */
 nav {
   background-color: #0f4fb0;
 }
+/* Ang listahan sa loob ng nav. Walang bullet at walang default na espasyo. */
 nav ul {
+  /* Tinatanggal ang bullet point ng listahan. */
   list-style: none;      /* remove the bullet points */
   margin: 0;
   padding: 0;
+  /* Pahalang ang mga menu item. */
   display: flex;         /* menu items in one row */
+  /* Kapag hindi na kasya (phone), bababa ang ibang menu items sa susunod na linya. */
   flex-wrap: wrap;       /* go to the next line if the screen is small */
 }
+/* Pareho ang itsura ng mga link at ng Logout button sa menu. */
 nav a, nav button {
+  /* Ang buong parihaba ng link ay pwedeng i-click, hindi lang ang letra. */
   display: block;
+  /* Espasyo sa loob ng bawat menu item (12px taas/baba, 16px kaliwa/kanan). */
   padding: 12px 16px;
   color: #ffffff;
+  /* Tinatanggal ang kulay ng button para kapareho ng mga link. */
   background: none;
   border: none;
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.6;          /* makes the Logout button line up with the links */
   text-decoration: none;
+  /* Nagiging kamay ang cursor kapag nasa ibabaw. */
   cursor: pointer;
 }
+/* Puti pa rin ang kulay ng menu kahit napuntahan na. */
 nav a:visited { color: #ffffff; }
+/* Dumidilim ang menu item kapag nasa ibabaw ang mouse. */
 nav a:hover, nav button:hover { background-color: #0a3a85; }
+/* a.current = link na may class="current", ang page na kinaroroonan ng user. */
 nav a.current { background-color: #0a3a85; font-weight: bold; }  /* page you are on */
 
 /* ---------- 6. Main content ---------- */
+/* Main = may espasyo sa taas (30px) at baba (40px). */
 main {
   padding: 30px 0 40px 0;
 }
+/* .intro = unang talata ng page. Mas malaki at kulay-abo. */
 .intro {
   font-size: 1.1rem;
   color: #46556b;
 }
 
 /* .card = a light box that groups related content */
+/* .card = kahon na maputlang gray. Pantay-pantay ang espasyo para magkakagrupo ang laman. */
 .card {
   border: 1px solid #d9e1ec;
+  /* Bilog ang sulok ng kahon. */
   border-radius: 8px;
   padding: 16px 20px;
   margin-bottom: 18px;
@@ -108,7 +148,9 @@ main {
 }
 
 /* Links that look like buttons */
+/* .button = link o button na mukhang button: asul ang background at puti ang text. */
 .button {
+  /* Pwedeng lagyan ng padding at taas, pero nananatiling katabi ng ibang elemento. */
   display: inline-block;
   padding: 10px 22px;
   background-color: #0f4fb0;
@@ -119,19 +161,24 @@ main {
   text-decoration: none;
   cursor: pointer;
 }
+/* Puti pa rin ang text ng button kahit napuntahan na. */
 .button, .button:visited { color: #ffffff; }
+/* Dumidilim ang button kapag nasa ibabaw ang mouse. */
 .button:hover { background-color: #0a3a85; color: #ffffff; }
 
 /* ---------- 7. Forms (login, sign up, search) ---------- */
+/* Hindi lalampas sa 420px ang lapad ng form para hindi masyadong haba. */
 form {
   max-width: 420px;
 }
+/* Label = nasa sariling linya (display: block) at bold, para nasa itaas ng input. */
 label {
   display: block;
   font-weight: bold;
   margin-top: 14px;
   margin-bottom: 4px;
 }
+/* Parehong itsura ng email, password, text, search at dropdown: puno ang lapad, may border at bilugang sulok. */
 input[type="email"], input[type="password"], input[type="text"], input[type="search"], select {
   width: 100%;
   padding: 10px;
@@ -139,25 +186,33 @@ input[type="email"], input[type="password"], input[type="text"], input[type="sea
   font-family: inherit;
   border: 1px solid #8a99ad;
   border-radius: 6px;
+  /* Kasama sa 100% na lapad ang padding at border, kaya hindi lalampas ang input sa form. */
   box-sizing: border-box;   /* makes the width include the padding */
 }
+/* Espasyo sa taas ng button sa loob ng form. */
 form .button { margin-top: 18px; }
 
 /* Message box for errors and success */
+/* .message = kahon ng error o success na mensahe (Login, Sign up, Free documents). */
 .message {
   margin-top: 16px;
   padding: 10px 14px;
   border-radius: 6px;
   max-width: 420px;
 }
+/* Kapag walang laman ang mensahe, nakatago ito. */
 .message:empty { display: none; }    /* hide the box when there is no message */
+/* Dalawang class (message at error) = pulang kahon para sa error. */
 .message.error   { background-color: #fdecec; color: #8f1d1d; }
+/* Berdeng kahon para sa success. */
 .message.success { background-color: #e5f5ea; color: #14683a; }
 
 /* "Show password" checkbox under the password field */
+/* Espasyo sa itaas ng Show password. */
 .show-password {
   margin: 10px 0 0 0;
 }
+/* Sa loob ng Show password, ang label ay katabi ng checkbox, hindi bold. */
 .show-password label {
   display: inline;
   font-weight: normal;
@@ -165,44 +220,54 @@ form .button { margin-top: 18px; }
 }
 
 /* ---------- 8. Checklist ---------- */
+/* .checklist = ang listahan sa My Checklist. Walang bullet. */
 .checklist {
   list-style: none;
   padding: 0;
 }
+/* May linya sa pagitan ng bawat item. */
 .checklist li {
   padding: 10px 0;
   border-bottom: 1px solid #e3e9f1;
 }
+/* Katabi ng checkbox ang label sa checklist. */
 .checklist label {
   display: inline;
   font-weight: normal;
   margin: 0;
 }
+/* Mas malaking checkbox (20px) para mas madaling pindutin sa phone. */
 input[type="checkbox"] {
   width: 20px;
   height: 20px;
   margin-right: 10px;
   vertical-align: middle;
 }
+/* Buong lapad ang progress bar. */
 progress {
   width: 100%;
   height: 20px;
 }
 
 /* ---------- 9. Small details ---------- */
+/* .sample = label na 'Sample only' sa Hiring page. Kulay orange. */
 .sample {
   color: #8a4a05;
   font-size: 0.85rem;
   font-weight: bold;
 }
+/* .note = maliit na paalala. */
 .note {
   font-size: 0.9rem;
   color: #46556b;
 }
+/* Espasyo sa kaliwa ng bullet at numbered lists. */
 ul, ol { padding-left: 24px; }
+/* Maliit na espasyo sa pagitan ng items. */
 li { margin-bottom: 6px; }
 
 /* ---------- 10. Footer ---------- */
+/* Footer: light gray na bahagi sa ilalim. */
 footer {
   background-color: #f0f4fa;
   border-top: 1px solid #d9e1ec;
@@ -210,10 +275,13 @@ footer {
   font-size: 0.9rem;
   color: #46556b;
 }
+/* Spacing ng talata sa footer. */
 footer p { margin: 6px 0; }
 
 /* ---------- 11. Small screens (phones) ---------- */
+/* MEDIA QUERY = mga style na gumagana lang kapag 600px pababa ang lapad ng screen (phone). Ito ang ginagawang responsive ang page. */
 @media (max-width: 600px) {
+  /* Bahagyang mas maliit ang letra sa phone. */
   body { font-size: 17px; }
   h1 { font-size: 1.6rem; }
   nav a, nav button { padding: 10px 12px; }

@@ -1,55 +1,83 @@
 <!DOCTYPE html>
+<!-- Ang lang="en" ay nagsasabi sa browser at sa screen reader na English ang wika ng page (accessibility). -->
 <html lang="en">
 <head>
+  <!-- charset UTF-8 = para tama ang pagpapakita ng mga letra at simbolo, gaya ng ñ sa 'Las Piñas' at ng ©. -->
   <meta charset="UTF-8">
+  <!-- viewport = para tama ang laki ng page sa phone (responsive). Kung wala ito, lalabas na maliit ang page sa cellphone. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- title = lumalabas sa tab ng browser. Magkaiba ang title sa bawat page para madaling makilala. -->
   <title>Home | ASIKASO PH</title>
+  <!-- Ito ang maliit na icon (favicon) sa tab ng browser. Logo namin ang ginamit. -->
   <link rel="icon" href="images/logo.png">
+  <!-- Dito kinokonekta ang style.css. ISANG CSS file lang para pare-pareho ang itsura ng lahat ng page (Consistency). -->
+  <!-- Ang ?v=3 ay pang-cache lang: kapag may binago sa CSS, palitan ang numero (v=4) para ma-download ng browser ang bago. -->
   <link rel="stylesheet" href="css/style.css?v=3">
 </head>
+<!-- BODY = lahat ng makikita ng user sa page ay nasa loob nito. -->
 <body>
 
+  <!-- HEADER = ang itaas na bahagi ng page: logo at menu. Pareho ito sa lahat ng page. -->
   <header>
+    <!-- class="container" = nasa gitna ang laman at hindi sobrang luwang. header-inner = para magkatabi ang logo at pangalan. -->
     <div class="container header-inner">
+      <!-- Ang logo at pangalan ay link papunta sa Home (index.html). Karaniwan ito sa mga website. -->
       <a href="index.html" class="brand">
+        <!-- src = saan makikita ang larawan. alt = text na binabasa ng screen reader kapag hindi makita ang larawan. width/height = laki ng logo (48px). -->
         <img src="images/logo.png" alt="ASIKASO PH logo" width="48" height="48">
         <span>ASIKASO PH</span>
       </a>
     </div>
+    <!-- NAV = ang menu para pumunta sa ibang pages. aria-label = pangalan ng menu para sa screen reader. -->
     <nav aria-label="Main menu">
       <div class="container">
+      <!-- Listahan (ul) ang menu. Bawat li ay isang menu item. Ginawang pahalang ang itsura nito sa CSS (display: flex). -->
       <ul>
+        <!-- class="current" + aria-current="page" = minamarkahan ang menu item ng page na kinaroroonan ng user (dark blue at bold). Magkakaiba ito sa bawat page. -->
+        <!-- Bawat link ay may href = address ng page na pupuntahan. Wala tayong 'blind link' (link na walang pupuntahan). -->
         <li><a href="index.html" class="current" aria-current="page">Home</a></li>
         <li><a href="requirements.html">Requirements</a></li>
         <li><a href="hiring.html">Hiring</a></li>
         <li><a href="offices.html">Where to go</a></li>
         <li><a href="free-docs.html">Free documents</a></li>
         <li><a href="checklist.html">My Checklist</a></li>
+        <!-- id="nav-login" = Login link. Itinatago ito ng auth.js kapag naka-login na ang user. -->
         <li id="nav-login"><a href="login.html">Login</a></li>
+        <!-- id="nav-logout" = Logout button. May 'hidden' kaya nakatago ito, at ipinapakita lang ng auth.js kapag naka-login ang user. type="button" = hindi nagsa-submit ng form; id="logout-btn" = ginagamit ng auth.js para malaman kapag na-click. -->
         <li id="nav-logout" hidden><button type="button" id="logout-btn">Logout</button></li>
       </ul>
       </div>
     </nav>
   </header>
 
+  <!-- MAIN = ang pangunahing laman ng page. Ito ang nagbabago sa bawat page, habang pareho ang header at footer. -->
   <main>
+    <!-- Container ulit para nasa gitna rin ang laman ng page. -->
     <div class="container">
+<!-- H1 = pangunahing pamagat ng page. Isang h1 lang sa bawat page para malinaw ang istruktura. -->
 <h1>Get your job requirements ready, one by one.</h1>
+<!-- class="intro" = bahagyang mas malaki at kulay-abo na text (tingnan ang .intro sa style.css). -->
 <p class="intro">A guide to SSS, PhilHealth, Pag-IBIG, TIN, NBI and other documents for fresh graduates and first-time jobseekers in the Philippines. It is open to everyone.</p>
+<!-- Ito ay link (a) pero ginawang mukhang button dahil sa class="button". Pupunta sa Requirements page. -->
 <p><a class="button" href="requirements.html">See the Requirements</a></p>
+<!-- H2 = sub-heading. Ang listahan sa ibaba ay mga link papunta sa mga pangunahing pages (madaling mag-navigate). -->
 <h2>What you can find here</h2>
+<!-- Bullet list (ul). Ang span ay para sa maliit na paliwanag sa tabi ng link. -->
 <ul>
   <li><a href="requirements.html">Requirements</a><span> - step-by-step ways to get each document.</span></li>
   <li><a href="hiring.html">Hiring</a><span> - hiring notices and the requirements they ask for.</span></li>
   <li><a href="offices.html">Where to go</a><span> - find the nearest office on Google Maps.</span></li>
   <li><a href="free-docs.html">Free documents</a><span> - find out if your documents are free under RA 11261.</span></li>
 </ul>
+<!-- class="card" = may kahon na light gray at may border para magkakagrupo ang laman. Dito ipinapaliwanag kung bakit may login. -->
 <div class="card">
 <h2>Why is there a login?</h2>
 <p>The whole guide is open. Login is only for My Checklist, where we save the documents you already have. You can see your progress again when you log in.</p>
+  <!-- Dalawang link: ang isa ay button papuntang Sign up, ang isa ay simpleng link papuntang Login. -->
   <p><a class="button" href="signup.html">Create an account</a> <a href="login.html">Login</a></p>
 </div>
 <h2>How to use</h2>
+<!-- ol = numbered list (1, 2, 3, 4). Ginagamit kapag may pagkakasunod-sunod ang mga hakbang. -->
 <ol>
   <li>Read the Requirements and see which ones you need.</li>
   <li>Sign up so your My Checklist can be saved.</li>
@@ -59,14 +87,18 @@
     </div>
   </main>
 
+  <!-- FOOTER = ang ibabang bahagi ng page: credits, link papuntang References, at copyright. -->
   <footer>
     <div class="container">
       <p>ASIKASO PH is a final academic project developed for ITE 105 - Web Application and Design under Mr. Jofrancis Gregorio. Created by BSIS 2 - 01 GROUP 5 students of Dr. Filemon C. Aguilar Memorial College of Las Piñas.</p>
+      <!-- Link papunta sa References page (listahan ng pinagkunan ng impormasyon, alphabetical). -->
       <a href="references.html">References</a>
       <p>© 2026 ASIKASO PH. A Web Design project.</p>
     </div>
   </footer>
 
+  <!-- Ang auth.js ay kasama sa LAHAT ng page para malaman ng menu kung naka-login ang user (Login o Logout ang ipapakita). -->
+  <!-- Nasa dulo ng body ang script para nakalabas na ang buong HTML bago tumakbo ang JavaScript. -->
   <script src="js/auth.js?v=3"></script>
 
 </body>
